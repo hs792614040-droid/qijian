@@ -1,0 +1,13 @@
+栖间 · 庭院猫声
+
+猫叫取自 Dan Crosby（Dcrosby）录制的 Silas 叫声 Meow.ogg
+https://commons.wikimedia.org/wiki/File:Meow.ogg
+录音和本版音频改编按 CC BY-SA 3.0 Unported 提供。
+https://creativecommons.org/licenses/by-sa/3.0/
+调整了低频，加入短淡入淡出，并转为单声道 MP3。播放时语速和音高会在小范围内变化。
+
+呼噜声取自 Adam Cuerden 录制的 Whiskers' purr.ogg
+https://commons.wikimedia.org/wiki/File:Whiskers%27_purr.ogg
+原作者已将录音置于公有领域。本版截取约 3.8 秒，进行滤波、动态压缩、淡入淡出和单声道 MP3 转码。
+
+两段 MP3 内嵌在 www/kitten.js，打开本地网页时无需联网。

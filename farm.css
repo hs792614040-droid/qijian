@@ -1,0 +1,183 @@
+/* 晴坡菜园 */
+.pan-words .farm-now img{width:31px;height:31px;object-fit:contain;filter:drop-shadow(0 2px 2px #40280d28)}
+#scene .garden-farm img{object-fit:contain}
+@media(min-width:851px) and (max-width:1200px){
+ #house .qtop nav button{font-size:14px;padding:0 9px;gap:5px}
+ #house .qtop .mixbutton>span+span{display:none}
+}
+@media(min-width:851px) and (max-width:985px){#house .qtop nav button svg{display:none}}
+@media(max-width:650px){
+ #house .pan-words .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+ #house .pan-words .actions button{white-space:nowrap;gap:4px;padding:5px 2px;font-size:clamp(12px,3.5vw,15px)}
+ #house .pan-words .actions svg{display:none}
+ #house .farm-now img{height:22px;width:22px}
+}
+.farm{padding:14px 0 0}
+.farm-head,.farm-balance,.farm-balance span,.field-label,.milestone,.seed-guide,.grow-tabs,.price,.recipe>div,.grow-label{display:flex;align-items:center}
+.farm-head{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.q .farm-head h1{font-size:clamp(30px,3vw,48px)}
+.farm-balance{gap:clamp(14px,2vw,34px);font-size:.94rem}
+.farm-balance span{gap:6px}
+.farm-balance b{font-size:1.17em;font-variant-numeric:tabular-nums}
+.farm-balance .how,.recipe button,.grow-tabs button,.q .to-garden{font-size:.93rem;border-radius:25px}
+.farm-balance .how{padding:0 18px;background:var(--tint)}
+.farm-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29vw,416px);gap:clamp(16px,2vw,32px);align-items:start}
+.grow-left{min-width:0}
+.field{width:100%;max-width:100%;position:relative;isolation:isolate;aspect-ratio:1.5;min-height:464px;overflow:hidden;border-radius:26px;background:#abc95f url(art/patch.webp) 80% center/100% 100% no-repeat;box-shadow:inset 0 0 0 1px #3124001a,0 8px 24px #3324000d;container-type:inline-size;user-select:none}
+.night .field:before{content:"";position:absolute;inset:0;background:linear-gradient(#162b4980,#192a372a)}
+.field-label,.grow-label,.bed-name{color:#384c2c;background:#fffbecf5;border-radius:30px;box-shadow:0 2px 8px #36220a26;white-space:nowrap;line-height:1.3}
+.field-label{gap:6px;position:absolute;left:3%;top:4%;padding:7px 14px;font-size:.84rem}
+.field-label svg{color:#ad600c}
+.beds{position:absolute;inset:39% 5% 5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10% 4%}
+.beds .crop-bed{position:relative;min-height:0;border-radius:28%;font-size:clamp(12px,1.95cqw,16px);padding:0;background:none;isolation:isolate;transition:transform .22s ease;touch-action:manipulation}
+.beds .crop-bed:focus-visible{outline:3px dashed #fff;outline-offset:3px}
+.box-soil{position:absolute;inset:9% 0 3%;background:url(art/grow-soil.webp) center/100% 100% no-repeat;filter:drop-shadow(0 5px 3px #38330f40)}
+.crop-bed[data-stage=locked] .box-soil{filter:saturate(.48) brightness(.79);opacity:.76}
+.bed-plus{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(32px,6cqw,48px);aspect-ratio:1;border-radius:50%;background:#fff5d9;color:#476128;box-shadow:0 4px 8px #3f1c0644}
+.bed-plus svg{stroke-width:2.3}
+[data-stage=locked] .bed-plus{background:#493c27a8;color:#fff8dd}
+.grow-label{position:absolute;bottom:-3%;left:50%;transform:translateX(-50%);padding:.42em .95em;gap:.32em;font-weight:650;font-variant-numeric:tabular-nums}
+[data-stage=locked] .grow-label{background:#3d371fe8;color:#fff9e6;font-size:.85em;font-weight:500}
+[data-stage=water] .grow-label{background:#22627b;color:#fff}
+[data-stage=weed] .grow-label,[data-stage=pollinate] .grow-label{color:#572e06;background:#ffdc8c}
+[data-stage=ripe] .grow-label{color:#fff;background:#226047;box-shadow:0 0 0 2px #fff8da,0 4px 12px #423b1840}
+[data-stage=grow] .grow-label{font-size:.85em}
+.growth{position:absolute;bottom:-8%;width:62%;height:4px;background:#413716b0;border-radius:4px;overflow:hidden}
+.growth i{display:block;height:100%;background:#fff0a4;transition:width .6s}
+.bed-name{position:absolute;left:50%;top:-6%;transform:translateX(-50%);font-weight:600;font-size:.84em;padding:.19em .6em;background:#403318dd;color:#fff7dd}
+.grain-row{position:absolute;display:flex;gap:2cqw;top:39%}
+.grain-row i{width:clamp(8px,1.6cqw,18px);aspect-ratio:.7;rotate:35deg;background:#ffeb9b;border-radius:90% 0 85% 50%;box-shadow:2px 4px 3px #3f210e70,inset -3px -3px #cd882e}
+.veg{object-fit:contain;pointer-events:none}
+.plant-row{position:absolute;inset:4% 6% 22%}
+.plant-row .veg{width:40%;height:80%;position:absolute;left:0;bottom:9%;filter:drop-shadow(0 4px 2px #3c210854);transform-origin:center bottom}
+.plant-row .veg:nth-child(3){left:auto;right:0;rotate:9deg}
+.plant-row .veg:first-child{rotate:-10deg}
+.plant-row .veg:nth-child(2){width:47%;height:90%;left:27%;bottom:-3%;z-index:1}
+.plant-row.lush{inset:-7% 2% 19%}
+.milestone{gap:14px;margin-top:19px;font-size:1.03rem;font-weight:650;line-height:1.55}
+.milestone .veg{width:52px;height:52px}
+.milestone small{font-weight:400;margin-top:3px}
+.farm-tools{border:1px solid var(--rim);background:var(--card);box-shadow:0 6px 24px #253d2607;border-radius:26px;padding:17px}
+.grow-tabs{gap:2px;padding:4px;border-radius:32px;background:var(--tint)}
+.grow-tabs button{flex:1;min-width:0;gap:5px;min-height:40px;font-size:clamp(13px,1.06vw,16px);white-space:nowrap;transition:background .22s}
+.grow-tabs button:nth-child(2){flex:1.15}
+.grow-tabs [aria-pressed=true],.recipe .cook{background:var(--moss);color:var(--card)}
+.seed-list,.meal-list{display:grid;gap:5px;margin:14px 0}
+.seed-list .seed{justify-content:flex-start;text-align:left;gap:10px;border-radius:16px;border:1px solid transparent;padding:6px 10px;transition:background .18s}
+.seed .veg{width:clamp(45px,3.65vw,61px);height:clamp(45px,3.65vw,61px);filter:drop-shadow(0 3px 2px #764c1015)}
+.seed[aria-pressed=true]{background:var(--tint);border-color:var(--moss)}
+.seed b,.recipe b{color:var(--fg);font-size:1rem}
+.seed small,.recipe small{font-size:.8rem;margin-top:3px;font-weight:400}
+.seed .price{margin-left:auto;gap:3px;font-size:.86rem;white-space:nowrap}
+.seed.unopened .price{color:var(--soft)}
+.seed.unopened .veg{filter:saturate(.68)}
+.seed:disabled,.recipe button:disabled{cursor:default;opacity:.64}
+.seed-guide{font-size:.87rem;gap:7px;color:var(--moss);padding:10px 12px;background:var(--tint);border-radius:12px}
+.farm-tip{margin:12px 3px 0;font-size:.83rem}
+.recipe{padding:12px 0;border-bottom:1px solid var(--rim)}
+.recipe>div{gap:10px}
+.recipe button{margin-left:auto;min-height:38px;padding:0 14px}
+.recipe .pack{font-size:.85rem;justify-content:space-between;margin:8px 0 0 61px}
+.recipe .pack button,.recipe button:disabled,.q .to-garden{color:var(--moss);background:var(--tint)}
+.recipe .lack{color:#9f492a}
+.night .recipe .lack{color:#ffbd9f}
+.q .to-garden{margin:14px auto 0;width:100%}
+.grow-status:not([hidden]){position:fixed;bottom:42px;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;z-index:12;pointer-events:none;background:#223e33f7;color:white;border-radius:22px;padding:11px 22px;box-shadow:0 6px 24px #0516082b;font-size:.94rem}
+.grow-guide h3{margin-top:18px;font-size:1.1rem}
+.grow-guide p{margin-top:6px}
+.grow-index{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;margin-top:16px}
+.grow-index>div{background:var(--tint);border-radius:16px;padding:10px 0}
+.grow-index .veg{display:block;margin:0 auto 5px;width:54px;height:54px}
+.care-scene{position:relative;aspect-ratio:1.65;border-radius:24px;background:url(art/patch.webp) center bottom/100% 165%;margin-top:18px}
+.care-scene .veg{position:absolute;width:84%;height:87%;left:8%;bottom:5%}
+.care-scene .veg+img{width:46%;height:70%;left:27%;bottom:21%}
+.care-scene .target{position:absolute;width:clamp(45px,11vw,60px);aspect-ratio:1;background:#fffce3;color:#478126;border-radius:50%;box-shadow:0 3px 10px #2c1e0855;left:16%;top:33%;transition:opacity .3s,scale .3s}
+.care-scene .target:nth-of-type(2){left:45%;top:57%}
+.care-scene .target:nth-of-type(3){left:68%;top:27%}
+.care-scene .pollen{background:#ffe499;color:#9a470d}
+.care-scene .target:disabled{opacity:0;scale:.3}
+.care-count{text-align:center;padding-top:12px}
+@media(hover:hover){
+ .seed-list .seed:not(:disabled):hover,.farm-balance .how:hover{background:var(--tint);border-color:var(--rim)}
+ .beds .crop-bed:not([data-stage=locked]):hover{transform:translateY(-4px)}
+ .recipe button:enabled:hover{filter:brightness(1.1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduce) .just-watered:after,html:not(.reduce) .just-picked:after{content:"";position:absolute;width:10px;height:13px;border-radius:50% 0 50% 50%;rotate:-20deg;background:#b1ecff;box-shadow:20px -20px #b1ecff,-25px -21px #b1ecff,35px 8px #b1ecff,-36px 10px #b1ecff;animation:water-fall .72s ease-in both}
+ html:not(.reduce) .just-picked:after{background:#fff6a5;box-shadow:20px -20px #fff6a5,-22px -20px #ffe08b,38px 7px #fff6a5,-38px 5px #ffe08b;animation-direction:reverse}
+ html:not(.reduce) .just-sown .grain-row,html:not(.reduce) .plant-row.lush{animation:shoot-up .48s cubic-bezier(.2,.7,.33,1.38)}
+}
+@keyframes water-fall{0%{translate:0 -70px;opacity:0}30%{opacity:1}100%{translate:0 5px;opacity:0}}
+@keyframes shoot-up{from{scale:.75;opacity:.1}}
+@media(min-width:901px) and (max-width:1180px){.field{background-size:auto 100%}}
+@media(max-width:900px){
+ .farm-grid{grid-template-columns:minmax(0,1fr)}
+ .field{min-height:370px}
+ .seed-list{grid-template-columns:repeat(2,1fr)}
+ .grow-status:not([hidden]){bottom:calc(95px + env(safe-area-inset-bottom))}
+}
+@media(max-width:650px){
+ .farm{padding:7px 0}
+ .farm-head{gap:9px;margin-bottom:12px}
+ .farm-balance{width:100%;justify-content:space-between;gap:3px;font-size:clamp(12px,3.4vw,15px)}
+ .farm-balance span{gap:3px}
+ .farm-balance .how{font-size:14px;min-height:38px;padding:0 10px;gap:3px}
+ .field{min-height:clamp(310px,88vw,400px);background-size:auto 100%;border-radius:19px}
+ .beds{inset:39% 3% 6%;gap:11% 2%}
+ .field-label{font-size:12px;padding:5px 9px}
+ .grow-label{padding:.36em .62em}
+ .bed-name{font-size:11px}
+ .milestone{gap:10px;margin-top:13px;font-size:.95rem}
+ .milestone small{font-size:.79rem}
+ .milestone .veg{width:39px;height:39px}
+ .farm-tools{padding:10px;border-radius:20px}
+ .seed-list{gap:5px;margin:10px 0}
+ .seed-list .seed{position:relative;gap:6px;padding:7px 4px;align-items:flex-start;min-width:0}
+ .seed .veg{width:clamp(32px,10vw,45px);height:42px}
+ .seed b,.recipe b{font-size:14px}
+ .seed small{font-size:11px;margin-top:2px;white-space:nowrap}
+ .seed .price{position:absolute;left:calc(clamp(32px,10vw,45px) + 10px);bottom:4px;font-size:12px}
+ .seed-list .seed{padding-bottom:27px}
+ .recipe>div{gap:6px}
+ .recipe button{font-size:13px;padding-inline:9px}
+ .recipe small{font-size:12px}
+ .recipe .pack{margin-left:0}
+ .recipe .pic{width:40px;height:40px}
+}
+@media(max-width:365px){
+ .field-label{font-size:11px}
+ .seed .veg{width:27px}
+ .seed .price{left:36px}
+ .seed small{font-size:10px}
+ .grow-label{font-size:11px}
+ .grow-label svg{display:none}
+}
+
+.harvest-plan,.goal-name,.goal-rows{display:flex;align-items:center;gap:10px}
+.harvest-plan{flex-wrap:wrap;margin-top:14px;border:1px solid var(--rim);background:var(--card);padding:12px 15px;border-radius:20px;justify-content:space-between}
+.goal-name{line-height:1.45}
+.harvest-plan .ingredient{background:var(--tint);border-radius:13px;min-height:53px;padding:5px 10px;gap:5px;text-align:left;font-size:.88rem;font-weight:600}
+.harvest-plan .veg{width:36px;height:36px}
+.harvest-plan small{font-weight:400;font-size:.78rem}
+.harvest-plan .ingredient:disabled{cursor:default;opacity:.8;background:transparent}
+.harvest-plan .stop-plan{width:40px;color:var(--soft)}
+.harvest-plan .solid{padding:0 15px;border-radius:24px}
+.crop-bed.find-bed{outline:3px dashed #fff7c6;outline-offset:1px;filter:drop-shadow(0 0 10px #fffbd2)}
+.recipe .plan{background:var(--tint);color:var(--moss)}
+@media(max-width:1190px){
+ .goal-name{width:100%}.goal-name .stop-plan{margin-left:auto}
+ .goal-rows{width:100%}.goal-rows .ingredient{flex:1}
+}
+@media(max-width:650px){
+ .harvest-plan{gap:6px;padding:9px}
+ .goal-name small,.goal-name b{display:inline;font-size:14px;margin-right:8px}
+ .goal-name .pic{width:32px;height:32px}
+ .goal-rows{gap:5px;flex-wrap:wrap}
+ .harvest-plan .ingredient{font-size:12px;padding:4px;gap:2px;white-space:nowrap}
+ .harvest-plan .veg{width:26px;height:26px}
+ .harvest-plan small{font-size:11px}
+ .harvest-plan .solid{padding:0 10px;font-size:13px}
+}
+
+.kitchen-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.q .kitchen-actions button{flex:1 1 7.4rem;min-height:45px;width:auto;margin:0;padding:6px 8px;font-size:.93rem}

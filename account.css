@@ -1,0 +1,78 @@
+/* 本机空间 */
+.q .tools .acc-head{min-height:40px;padding:0 15px;gap:8px;background:var(--tint);border:1px solid var(--rim);border-radius:28px;font-weight:600;letter-spacing:.05em;font-size:.92rem;min-width:44px}
+.q .tools .acc-head:has(b){padding-inline:6px 13px}
+.q .tools .acc-head span{max-width:5.4em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.q[data-page=today] .tools .acc-head{background:#fff2d9;color:#203e37;border-color:#ffefcc;box-shadow:0 3px 17px #11253826}
+.acc-head .monogram{display:grid;place-items:center;background:#356554;color:#fff6e5;border-radius:50%;width:28px;height:28px}
+.q .identity{display:flex;align-items:center;gap:16px;padding:18px 24px;flex-wrap:wrap}
+.identity .actions{margin-left:auto;gap:10px}
+.identity .actions button{padding:8px 18px}
+.identity>div:nth-child(2){min-width:0;flex:1}
+.identity h3,.acc-who strong{font-size:1.18rem;overflow-wrap:anywhere}
+.identity small,.acc-who small{margin-top:4px}
+.acc-avatar,.acc-who .monogram{background:var(--tint);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;flex:none;color:var(--moss);font:600 1.4rem var(--serif)}
+.acc-avatar svg{width:25px;height:25px}
+#sheet:has(#account){width:min(92vw,460px);max-height:90dvh}
+#sheet:has(#account) .qhead{color:#fff;min-height:114px;background:linear-gradient(93deg,#0b263dd9,transparent),url(art/veranda.webp) 70% 61%/cover;align-items:center;padding:22px 23px 20px 28px;margin-bottom:20px}
+#sheet:has(#account[data-view=signup]) .qhead{background-image:linear-gradient(93deg,#10392fe0,transparent),url(art/hero.webp)}
+#sheet:has(#account:is([data-view=recover],[data-view=receipt])) .qhead{background-image:linear-gradient(93deg,#0a1434ab,transparent),url(art/stars.webp)}
+#sheet:has(#account) .orb{color:#fff;background:#192e3880}
+#sheet:has(#account) .qbody{padding-inline:26px;gap:10px}
+#account,#account form,.account-links{display:grid;min-width:0;grid-template-columns:minmax(0,1fr)}
+#account,#account form{gap:14px}
+#account p{font-size:.94rem;line-height:1.7}
+#account .acc-who{display:flex;align-items:center;gap:14px}
+#account .acc-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--tint);border-radius:17px}
+#account .acc-tabs button{border-radius:14px;color:var(--soft)}
+#account .acc-tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 7px #17322616;font-weight:700;color:var(--moss)}
+#account .acc-field label{display:block;font-size:.91rem;font-weight:600;margin-bottom:6px}
+.acc-field>div{position:relative}
+#account .acc-field input{width:100%;padding:11px 13px;background:var(--bg);font-size:max(1rem,16px);line-height:1.45}
+#account .acc-field input:has(+button){padding-right:46px}
+#account .acc-eye{position:absolute;right:2px;top:50%;translate:0 -50%;width:44px;color:var(--soft)}
+#account .acc-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.94rem}
+#account .acc-check input{appearance:auto;width:18px;height:18px;min-height:18px;margin:3px 0 0;flex:none}
+.acc-check small{margin-top:4px;line-height:1.58}
+#account .solid{min-height:48px;margin-top:3px}
+#account .solid:disabled{opacity:.55}
+#account .acc-back{min-height:38px;justify-self:start}
+#account .qline{flex-wrap:wrap;gap:4px;font-size:.92rem}
+#account .acc-delete{background:#9a362b;color:white}
+#account .warn,#sheet:has(#account) .msg{color:#a33f23;font-size:.93rem}
+.night #account .warn,.night #sheet:has(#account) .msg{color:#ffb49f}
+#account .actions button{flex:auto;font-size:.9rem}
+#acc-key{display:block;background:var(--tint);color:var(--fg);text-align:center;line-height:1.9;font-size:1.12rem;font-weight:600;letter-spacing:.09em;border-radius:14px;border:1px dashed var(--moss);padding:15px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+@media(max-width:1200px){
+ .qtop .qline{grid-template-columns:auto 1fr auto}
+ @media(min-width:851px){.qtop nav{justify-self:center}}
+ .q .qtop .tools{gap:2px}
+ .qtop .mixbutton>span+span{display:none}
+ .qtop .mixbutton{padding-inline:10px}
+}
+@media(min-width:851px) and (max-width:1040px){
+ .qtop nav{gap:3px}
+ .qtop nav button{padding:0 7px;font-size:.91rem}
+ .q .tools .acc-head span{max-width:3em}
+}
+@media(max-width:650px){
+ .q .tools .acc-head,.q .tools .acc-head:has(b){padding:0 10px;gap:3px;font-size:.84rem}
+ .q .tools .acc-head:has(b){padding:0;width:40px;min-width:40px}
+ .q .tools .acc-head span:only-child,.q .tools .acc-head:has(b) span,.q .tools .acc-head svg{display:none}
+ .tools .acc-head b{font-size:.94rem}
+ .q .identity{padding:15px;gap:12px}
+ .identity .actions{width:100%;justify-content:flex-end}
+ .identity .actions button{flex:1}
+ #sheet:has(#account) .qhead{min-height:80px;padding:14px 16px 14px 20px;margin-bottom:15px}
+ #sheet:has(#account) .qbody{padding:0 18px 18px}
+ #account,#account form{gap:12px}
+}
+@media(max-width:385px){
+ .q .tools .orb{width:36px}
+ .q .tools .acc-head{padding-inline:7px;font-size:14px;min-width:40px}
+ .qtop .brand strong{font-size:20px}
+ .qtop .brand{gap:4px}
+ .qtop .brand svg{width:29px}
+ .q .tools .mixbutton{border:0;background:transparent;padding:0 6px}
+}
+@media(max-height:580px){#sheet:has(#account) .qhead{min-height:56px;padding-block:6px;margin-bottom:10px;position:static}}
+

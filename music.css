@@ -1,0 +1,84 @@
+/* 庭院来信 */
+#intro.behind{display:none}
+#prologue:not(.running) #skip-film{visibility:hidden}
+#prologue:not(.running) .letterdrop{animation:rise .65s both}
+#prologue:not(.running) .seal{animation:breathe 1s infinite}
+#intro .mast{top:10%;gap:.8cqw}
+#intro h1{font-size:min(17.8cqw,8.35vh)}
+#entry-settings,#skip-film{position:absolute;right:5%;top:calc(var(--top) + 9px);height:44px;padding:0 15px;border-radius:44px;display:grid;place-items:center;color:#614626;border:1.8px solid #896039;background:#fff7dc url(art/grain.png);box-shadow:0 3px #8c603d,inset 0 -3px #f4dbab}
+#entry-settings{width:44px;padding:0}
+#prologue{position:absolute;inset:0;z-index:16;background:url(art/grain.png),radial-gradient(ellipse at 50% 40%,#fffbeb 20%,#fff0cd 76%,#f4dfa6);color:#694627;font-family:var(--title);overflow:hidden}
+#prologue:before{content:'';position:absolute;inset:calc(var(--top) + 6px) 5% calc(var(--bottom) + 6px);border:1.8px dashed #d7ad6c;border-radius:34px}
+#skip-film{font-size:15px;right:8%;top:calc(var(--top) + 20px);height:38px}
+.letterdrop{position:absolute;left:19%;width:62%;top:45%;aspect-ratio:1.58;perspective:850px}
+.letter-shell{position:absolute;inset:0;background:#d79a5d;border:2px solid #955830;border-radius:11px;box-shadow:0 10px 0 #b67d3c23,0 16px 36px #9e6b3f28;rotate:-5deg}
+.pocket,.lid{position:absolute;inset:0;background:#ffd88a url(art/grain.png);border-radius:8px;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);z-index:2}
+.pocket:before{content:'';position:absolute;inset:0;background:#ffe4a3 url(art/grain.png);clip-path:polygon(0 100%,50% 34%,100% 100%)}
+.lid{background:#ffc46f url(art/grain.png);clip-path:polygon(0 0,100% 0,100% 5%,50% 64%,0 5%);z-index:3;transform-origin:top}
+.seal{position:absolute;z-index:4;left:40%;top:39%;width:20%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#b54a38;color:#ffe7ba;box-shadow:0 2px #833928,inset 0 0 0 4px #d86544;font:6cqw/1 Georgia,serif}
+.postcard{position:absolute;bottom:6%;left:6%;width:88%;height:90%;background:#fff9dc url(art/grain.png);border:1.5px solid #be915c;border-radius:8px;z-index:1;display:flex;justify-content:center;align-items:center;flex-direction:column;box-shadow:inset 0 0 0 5px #fff8e2,inset 0 0 0 6px #ddb984}
+.postcard span{font-size:4.3cqw;letter-spacing:.16em}
+.postcard img{width:27cqw;height:25cqw}
+.postline{position:absolute;top:70%;text-align:center;width:100%;font-size:5.2cqw;letter-spacing:.16em}
+.running .letterdrop{animation:deliver 2.65s var(--ease) both}
+.running .lid{animation:unfold .55s .84s ease-in-out both}
+.running .seal{animation:unseal .32s .72s ease-in both}
+.running .postcard{animation:liftLetter .72s 1.22s var(--ease) both}
+.running .postline{animation:rise .52s .36s both}
+#prologue.running{animation:leaveLetter .38s 2.28s both}
+@keyframes deliver{0%{transform:translate(-14%,115%) rotate(-28deg);opacity:0}24%{transform:translate(0,-10%) rotate(7deg)}37%{transform:none}82%{transform:translateY(6%) rotate(3deg)}100%{transform:translateY(3%) scale(1.09)}}
+@keyframes unseal{40%{transform:scale(1.2)}100%{transform:translateY(20px) scale(.5);opacity:0}}
+@keyframes unfold{0%{transform:rotateX(0);z-index:3}48%{z-index:3}52%{z-index:0}100%{transform:rotateX(178deg);z-index:0}}
+@keyframes liftLetter{68%{transform:translateY(-86%) rotate(9deg)}100%{transform:translateY(-76%) rotate(5deg)}}
+@keyframes leaveLetter{to{opacity:0}}
+@media(max-aspect-ratio:1/2){#intro .mast{top:11%}}
+@media(min-aspect-ratio:53/100) and (max-width:589px){#intro .mast{top:8%}.mast p{font-size:4.2cqw;margin-top:1cqw}.sprig svg{height:21px}.postline{top:74%}}
+/* 阁楼与唱片 */
+#objects .gram-object{z-index:2;left:65.8%;bottom:78.2%;width:18%;height:clamp(44px,calc(21.8% - var(--top) - 14.3cqw - 13px),8.1%);filter:drop-shadow(0 2px 1px #652a1670)}
+.gram-object img{width:100%;height:100%;object-position:center bottom}
+.gram-object span{position:absolute;right:-8%;top:9%;border-radius:100%;width:6.1cqw;line-height:6.1cqw;font-size:4.1cqw;font-weight:bold;border:1.5px solid #805128;background:#fff6cf;color:#70482e;animation:breathe 2s infinite}
+.t-plank button.t-good:nth-of-type(3):last-of-type{grid-column:span 2;justify-self:center;width:50%}
+.night .gram-object{filter:brightness(.84)}
+#patch .plant img{transform-origin:50% 75%;max-width:98%}
+#patch .plant.lucky:not(.picked) img{filter:drop-shadow(0 0 2px #fff9db) drop-shadow(0 3px 1px #59562777)}
+.music-room{--gold:#ca914c;text-align:center;max-width:440px;margin:auto}
+.turntable{position:relative;width:88%;aspect-ratio:1.53;margin:5px auto 23px;background:url(art/grain.png),repeating-linear-gradient(175deg,#c77c491a 1px 3px,#71371a19 4px 6px,transparent 8px 17px),linear-gradient(140deg,#c9814a,#984c2d);border:3px solid #693b22;border-radius:21px;box-shadow:inset 0 0 0 3px #e7a361,inset 0 0 0 5px #87411f,inset 0 0 16px 6px #88451d7d,0 6px #8f4725,0 9px #64341c,0 14px 5px #65331927}
+.wax,.grooves{position:absolute;left:5%;top:5%;height:90%;aspect-ratio:1;border-radius:50%}
+.grooves{background:#442934;box-shadow:0 0 0 3px #e5af64,0 0 0 5px #753912,0 7px 6px 1px #60251385}
+.wax{animation:spinDisc 5s infinite linear paused}
+.wax img{width:100%;height:100%}
+.wax:after,.tonearm:before{content:'';position:absolute;width:5%;aspect-ratio:1;left:47.5%;top:47.5%;border-radius:50%;background:#f9cb68;box-shadow:0 0 0 2px #824015,inset 1px 1px 2px white}
+.playing .wax{animation-play-state:running}
+@keyframes spinDisc{to{transform:rotate(360deg)}}
+.tonearm{position:absolute;width:10%;aspect-ratio:1;top:11%;right:10%;border-radius:50%;background:#754021;box-shadow:0 0 0 3px #f0b863,0 0 0 5px #613417,0 5px 5px 3px #72301773;transition:rotate .6s var(--ease);rotate:5deg}
+.tonearm i{position:absolute;left:37%;width:26%;height:318%;top:50%;background:linear-gradient(90deg,#b7752f,#ffdf91,#c88434);border:1.5px solid #64331c;box-shadow:3px 2px 3px #57260a63}
+.tonearm i:after{content:'';position:absolute;bottom:-17%;left:-125%;width:200%;height:23%;border:2px solid #582e1a;border-radius:4px;background:#73402a;rotate:23deg;box-shadow:inset 0 4px #f1b357}
+.tonearm:before{width:61%;top:19.5%;left:19.5%;z-index:1}
+.playing .tonearm{rotate:30deg}
+.brass{position:absolute;bottom:10%;right:6%;width:21%;font:4cqw/1.45 var(--title);color:#764220;border:1.5px solid #783b20;border-radius:6px;background:#ffd68b url(art/grain.png);box-shadow:0 2px #66311c}
+.songname{font-size:1.6rem}
+.origin,.timebar,.record-vol,.song-row small,.library-title span{font-size:.8rem;color:var(--muted)}
+.origin{margin-top:3px;letter-spacing:.08em}
+.timebar,.transport,.record-vol,.library-title,.song-row,.buy-disc,.arrival-music{display:flex;align-items:center;gap:10px}
+.timebar{font-variant-numeric:tabular-nums;margin:5px 5% 0}
+.music-room input[type=range]{flex:1;padding:0;height:34px;accent-color:#9473a5;background:transparent;cursor:pointer;border:none}
+.transport{justify-content:center;gap:20px}
+.transport button,.record-vol button{width:44px;height:44px;display:grid;place-items:center}
+.transport button:disabled{opacity:.28}
+.transport .playbtn{background:#ffda89;color:#58301e;border-radius:50%;width:59px;height:59px;box-shadow:0 3px #714022,inset 0 3px #fff3c8;border:2px solid #814e2a}
+.playbtn svg{width:28px;height:28px}
+.record-vol{width:72%;margin:10px auto 12px;gap:5px}
+.record-vol b{width:43px;font-size:.78rem}
+.phonograph-opts{display:flex;justify-content:center;gap:8px;margin:0 auto 14px;flex-wrap:wrap}
+.phonograph-opts .chip{font-size:.82rem;min-height:36px;padding:5px 13px;gap:5px}
+.library-title{justify-content:space-between;text-align:left;border-top:1px dashed var(--line);padding:16px 3px 12px}
+.song-row,.buy-disc,.arrival-music{width:100%;font-weight:600;text-align:left;padding:9px 10px;border-radius:16px}
+.song-row span,.buy-disc span,.arrival-music span{flex:1}
+.buy-disc,.arrival-music{background:var(--cream);border:1.5px solid var(--line);margin-bottom:9px;color:var(--ink)}
+.buy-disc small{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+.buy-disc b{font-size:.8rem;color:var(--green)}
+.song-row small{font-weight:400}
+.song-row img{border-radius:10px}
+.song-row i{display:grid;place-items:center}
+.song-row svg{width:17px}
+.song-row[aria-pressed=true]{background:#a894cb30;color:var(--ink)}

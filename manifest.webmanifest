@@ -1,0 +1,25 @@
+{
+  "name": "栖间",
+  "short_name": "栖间",
+  "description": "在庭院小坐，听雨，或记下此刻。",
+  "lang": "zh-Hans",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "background_color": "#f9f8f1",
+  "theme_color": "#f9f8f1",
+  "display": "standalone",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

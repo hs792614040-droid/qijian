@@ -1,0 +1,127 @@
+/* Opening sequence and the three access routes */
+body:not([data-route]) #house:empty{background:#0b1d32}
+.shield #entry{visibility:hidden}
+#entry{--forest:#28594e;position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(475px,41%,820px);background:var(--card);isolation:isolate;overscroll-behavior:contain}
+.night #entry{--forest:#a3dcca}
+.entry-view,.entry-paper{position:relative;min-width:0;min-height:0}
+.entry-view{isolation:isolate;overflow:hidden;color:#fff9e9;background:#183752;--space:clamp(34px,4.5vw,88px)}
+.entry-art,.entry-art img,.entry-view:after,.sparks,.film-sky,#overture canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.entry-art,.entry-view:after{z-index:-2}
+.entry-art img{object-fit:cover;object-position:79% center;animation:entry-art 1.2s ease-out both}
+.entry-view[data-scene=rain] img{object-position:18% center}
+.entry-view[data-scene=stars] img{object-position:77% center}
+.entry-view:after{content:"";z-index:-1;background:linear-gradient(180deg,#071c35a6,transparent 28%,transparent 54%,#0c213a33 65%,#071829e8)}
+.entry-brand{display:flex;align-items:center;gap:12px;position:absolute;top:var(--space);left:var(--space);text-shadow:0 2px 15px #0f283bac}
+.entry-brand strong{font-size:clamp(1.75rem,2.5vw,2.6rem);letter-spacing:.16em}
+.entry-brand svg{width:1.35em;height:auto;font-size:clamp(1.75rem,2.5vw,2.6rem)}
+#entry .replay,#entry #skip-opening{position:absolute;top:var(--space,6vh);right:var(--space,6vw);min-height:40px;padding:0 17px;border-radius:30px;font-size:.86rem;color:#fff9ec;background:#102d4538;backdrop-filter:blur(14px);border:1px solid #fffae855}
+#entry button:focus-visible{outline-color:#c28639}
+#entry .entry-view button:focus-visible,#entry #skip-opening:focus-visible{outline-color:#fff0c6}
+#entry .replay:hover,#entry #skip-opening:hover{background:#102d4580}
+.verse{position:absolute;bottom:var(--space);left:var(--space);right:var(--space);text-shadow:0 2px 15px #07182966}
+.verse p{font:600 clamp(1.5rem,2.35vw,3rem)/1.5 var(--serif);letter-spacing:.09em;color:#fff9e8;text-wrap:balance}
+.scenes{display:flex;align-items:center;margin:15px 0 -8px -5px}
+#entry .scenes button{padding:0 5px;color:inherit}
+.scenes button i{display:block;background:#fff9e977;border-radius:4px;width:22px;height:3px;transition:width .45s var(--ease)}
+.scenes button[aria-pressed=true] i{background:#ffe3a9;width:50px}
+.scenes span{font-size:.88rem;letter-spacing:.17em;margin-left:17px}
+.entry-paper{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:clamp(28px,5vh,80px) 9%;background:radial-gradient(ellipse at 100% 0,#dbb88024,transparent 51%),radial-gradient(ellipse at 0 100%,#acc6a424,transparent 46%),var(--card)}
+#access{width:100%;max-width:27rem;margin:auto;position:relative}
+#access>header{display:flex;align-items:center;justify-content:space-between;gap:.3em}
+#access h1{font-size:clamp(1.85rem,2.6vw,2.8rem);color:var(--fg);letter-spacing:.06em}
+#access .book-cat{width:31%;height:auto;flex-shrink:1;margin-top:-1rem}
+#entry:not([data-access=login]) .book-cat{width:24%}
+#entry #account{gap:15px}
+#entry #account p{font-size:.97rem}
+#entry #account form{padding:0;margin-top:10px;gap:17px}
+#entry #account .acc-field label{font-weight:600;margin-bottom:8px;font-size:.94rem}
+#entry #account .acc-field input{height:53px;border:1px solid var(--rim);border-radius:14px;padding-left:17px;background:color-mix(in srgb,var(--card),var(--bg) 50%);transition:box-shadow .22s,border-color .22s}
+#entry #account .acc-field input:focus{outline:0;box-shadow:0 0 0 4px #55947d22;border-color:var(--forest)}
+#entry .acc-field input::placeholder{opacity:.76;font-size:.935em}
+#entry #account .acc-eye{right:5px;top:50%}
+#entry #account .solid{background:linear-gradient(106deg,#33695b,#204c43);border-radius:15px;border:1px solid #22594c;color:#fff9ed;min-height:54px;box-shadow:0 9px 20px #1b443319;letter-spacing:.12em;font-weight:600;font-size:1.03rem;position:relative}
+#entry #account .solid svg{position:absolute;right:19px;transition:transform .25s ease}
+#entry #account .solid:hover{filter:brightness(1.12)}
+#entry #account .solid:hover svg{transform:translateX(4px)}
+#entry #account .forgot{justify-self:end;min-height:36px;margin:-10px 0 -8px;font-size:.9rem}
+#entry #account .switch{color:var(--soft);font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:6px}
+#entry #account .switch button{font-weight:650;color:var(--forest)}
+#entry #account .guest-link{border-top:1px solid var(--rim);color:var(--soft);font-size:.91rem;padding-top:18px;margin-top:6px}
+#entry #account .guest-link:hover,#entry #account .forgot:hover,#entry #account .switch button:hover{text-decoration:underline;text-underline-offset:5px}
+#entry .msg{font-size:.92rem;color:#a13f27}
+#entry .msg:not(:empty){margin-top:12px}
+.night #entry .msg{color:#ffb29b}
+#entry .acc-back{justify-self:start;font-size:.92rem}
+#entry .acc-check small{font-size:.82rem}
+#entry #account .actions{gap:10px;flex-wrap:wrap}
+#entry #acc-key{font-size:1.22rem}
+#entry #access>*,#entry .verse{animation:welcome-in .68s cubic-bezier(.2,.7,.23,1) both}
+#entry #access>#account{animation-delay:.085s}
+@keyframes welcome-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes entry-art{from{opacity:.44;transform:scale(1.04)}}
+#overture{position:absolute;inset:0;z-index:3;display:grid;place-content:center;background:#061428;isolation:isolate;color:#fff2ce;overflow:hidden;animation:film-out 3.25s linear both}
+.film-sky{z-index:-1;background:radial-gradient(ellipse at 50% 45%,#07142838,#020c2270),url(art/stars.webp) 60% 60%/cover;animation:sky-in 3.25s cubic-bezier(.08,.64,.4,1) both}
+.signature{position:relative;text-align:center;transform:translateY(-5vh);color:#fff1cc;text-shadow:0 2px 38px #ffbe5188,0 4px 20px #00112b}
+.signature .qijian-mark{display:block;width:clamp(95px,13vmin,158px);height:auto;margin:0 auto .55rem;filter:drop-shadow(0 2px 14px #ffbf6169)}
+.signature .qijian-mark g{transform-box:fill-box;transform-origin:center}
+.signature .qi-moon{animation:moon-in 1.16s .05s cubic-bezier(.12,.74,.27,1) both}
+.signature .qi-cat{animation:nestle .92s .33s var(--ease) both}
+.signature .qi-light{animation:nestle .8s .48s var(--ease) both}
+.signature .qi-star{animation:starlight 1.12s .59s var(--ease) both}
+.signature strong{display:block;font-size:clamp(3.15rem,8.4vmin,6.5rem);letter-spacing:.35em;padding-left:.35em;animation:script-in 1.2s .48s var(--ease) both}
+.signature div{display:flex;gap:1.2em;align-items:center;margin-top:15px;font:500 clamp(.94rem,1.8vmin,1.4rem)/1.5 var(--serif);letter-spacing:.16em;animation:welcome-in 1s 1.02s var(--ease) both}
+.signature i{height:1px;width:4em;background:linear-gradient(90deg,transparent,#ffe9b7)}
+.signature i:last-child{transform:scaleX(-1)}
+#entry #skip-opening{right:max(22px,4vw);top:max(24px,env(safe-area-inset-top),5vh)}
+@keyframes sky-in{0%{transform:scale(1.24);opacity:.1}72%{opacity:1}100%{transform:scale(1.02)}}
+@keyframes moon-in{from{opacity:0;transform:rotate(-84deg) scale(.45)}}
+@keyframes nestle{from{opacity:0;transform:translateY(-8px) scale(.78)}}
+@keyframes starlight{0%{opacity:0;transform:rotate(-35deg) scale(.15)}55%{opacity:1;transform:rotate(6deg) scale(1.19)}100%{transform:none}}
+@keyframes script-in{from{opacity:0;letter-spacing:.68em;filter:blur(12px)}}
+@keyframes film-out{0%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.09)}}
+@media(max-width:1050px){
+ #entry{grid-template-columns:minmax(0,1fr) 46%}
+ .entry-paper{padding-inline:8%}
+ .entry-view{--space:32px}
+ .verse p{letter-spacing:.04em}
+}
+@media(max-width:800px){
+ #entry{display:block;overflow:auto;--cap:clamp(196px,31svh,350px);background:var(--card)}
+ .entry-view{--space:23px;height:var(--cap)}
+ .entry-brand,#entry .replay{top:calc(17px + env(safe-area-inset-top))}
+ .entry-brand{gap:7px}
+ .entry-brand strong{font-size:1.65rem}
+ .entry-brand svg{width:33px}
+ #entry .replay{font-size:.77rem;min-height:34px;padding-inline:12px}
+ .entry-art img{object-position:76% 60%}
+ .verse{bottom:35px}
+ .verse p{display:none}
+ .scenes{margin:0 0 -10px -4px}
+ .scenes button i{width:15px}
+ .scenes button[aria-pressed=true] i{width:33px}
+ .scenes span{font-size:.77rem;margin-left:10px}
+ .entry-paper{overflow:visible;margin-top:-22px;min-height:calc(100svh - var(--cap) + 22px);padding:32px max(6.6vw,20px) calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
+ #entry #account,#entry #account form{gap:12px}
+ #entry #account form{margin-top:7px}
+ #entry #account .acc-field input{height:50px}
+ #entry #account .solid{min-height:50px}
+ #entry #account .guest-link{padding-top:13px;margin-top:0}
+ #entry:not([data-access=login]){--cap:clamp(135px,20svh,210px)}
+ #entry:not([data-access=login]) .verse{display:none}
+ #entry:not([data-access=login]) #account form{margin-top:2px}
+ #overture{position:fixed}
+ .film-sky{background-position:66% 50%}
+}
+@media(max-width:800px) and (max-height:740px){
+ #entry{--cap:clamp(132px,26svh,205px)}
+ .entry-paper{padding-block-start:24px}
+ #entry #account .guest-link{padding-top:9px}
+ #entry #account .acc-field label{margin-bottom:4px}
+ #entry #account .acc-field input{height:46px}
+ #entry #account{gap:8px}
+ #entry #account .switch{min-height:38px}
+ #entry #account p{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #entry *,#entry{animation:none!important;transition:none!important}
+}

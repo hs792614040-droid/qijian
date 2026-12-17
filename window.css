@@ -1,0 +1,152 @@
+/* 栖间 · 窗影。保留纸张与墨色，让控件和照片分层。 */
+#house{
+ --lift:0 3px 9px #51412506,0 10px 26px -15px #48331624;
+ --window-glass:rgba(10,28,39,.47);
+ --glass-edge:rgba(255,251,229,.24);
+ --soft-line:color-mix(in srgb,var(--fg) 13%,transparent)
+}
+.night #house{--lift:0 6px 24px -12px #05092080}
+#house .qtop,#house[data-page=today] .qtop{box-shadow:0 1px 0 var(--soft-line)}
+#house.scrolled .qtop{box-shadow:0 1px 0 var(--soft-line),var(--lift)}
+#house .qtop nav button[aria-current] i{
+ background:linear-gradient(110deg,color-mix(in srgb,var(--nav-active),white 9%),var(--nav-active));
+ box-shadow:inset 0 1px 0 #ffffff24,0 3px 8px #0e342816
+}
+#house .qtop .tools button{font-weight:550}
+#house .qtop .brand{user-select:none}
+#house :is(button,select,input,textarea):focus-visible,#sheet :is(button,select):focus-visible{
+ outline:3px solid #cd954a;outline-offset:3px
+}
+#house .qintro,#house .ink-luck-art,#house .space-links button,
+#house .postcards .post,#house .v-links button,#house .ink-pals button{box-shadow:var(--lift)}
+#house .space-links button,#house .v-links button,#house .ink-pals button{
+ border:1px solid var(--soft-line);border-radius:16px
+}
+#house .qintro:is(.paper-hero,[data-tab=space] .qintro),#house .postcards .post,
+#house .window-shelf .post-frame,#house .ink-luck-art{border-radius:18px}
+#house .detailed .post{overflow:hidden;border:1px solid var(--soft-line)}
+#house .detailed .post-frame{border-radius:0}
+#house .post-frame img{filter:saturate(.94)}
+#house .post-frame .fav{background:#0d233c63;border:1px solid #ffffff45;color:white;backdrop-filter:blur(10px)}
+#house .post-frame .fav[aria-pressed=true]{background:#ffefe1;color:#9c352e;border-color:transparent}
+#house .post-frame .fav[aria-pressed=true] svg{fill:currentColor}
+#house .ink-doors button{border-radius:15px}
+#house .pan-words .almanac{font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #072034b5}
+#house:not(.immersed) .panorama[data-vista="2"] .pan-scene:after{
+ background:linear-gradient(90deg,#031931ab,#0a1a3750 37%,transparent 75%),linear-gradient(0deg,#09172b77,transparent 36%)
+}
+#house .panorama :is(.selector,.expand,.picture-size){
+ color:#fffcef;border-radius:40px;border:1px solid var(--glass-edge);background:var(--window-glass);
+ -webkit-backdrop-filter:blur(17px) saturate(135%);backdrop-filter:blur(17px) saturate(135%);
+ box-shadow:inset 0 1px #fff1,0 5px 15px #03122016;min-height:44px;
+ text-shadow:0 1px 6px #07172036;letter-spacing:.04em
+}
+#house .panorama .selector{display:flex;align-items:center;gap:4px;padding:2px;margin:0}
+#house .panorama .selector>span{white-space:nowrap}
+#house .panorama .selector>.orb{border-radius:50%;min-height:40px;width:40px;min-width:40px}
+#house .panorama .selector button:hover{background:#e2f6ff1a}
+#house .pan-foot .selector .pan-dots{display:flex;gap:2px;margin:0 0 0 7px;border-left:1px solid #ffffff4d;padding-left:9px}
+#house .pan-dots button{min-height:38px;width:54px;position:relative;padding:4px;border-radius:12px}
+#house .pan-dots button:after{display:none}
+#house .pan-dots img{width:100%;height:29px;object-fit:cover;border-radius:7px;opacity:.73;transition:opacity .25s}
+#house .pan-dots button[aria-pressed=true] img{outline:2px solid #ffe3a6;opacity:1;outline-offset:1px}
+#house .pan-dots button:hover img{opacity:1}
+#house .panorama .expand{gap:7px;min-height:45px;padding-inline:18px}
+#house .panorama .picture-size{display:none}
+#house.immersed .panorama .picture-size{
+ display:flex;position:absolute;top:max(var(--top),env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));
+ gap:6px;padding:0 16px;font-size:14px
+}
+#house.immersed main[data-tab=today]>.panorama{min-height:0;height:100dvh;padding:0}
+#house.immersed .panorama .pan-scene [data-i="2"]{object-position:80% center}
+#house.immersed .panorama .pan-scene:after{background:linear-gradient(transparent 81%,#03102777)}
+#house.immersed .panorama.fit-picture .pan-scene{background:#08151f}
+#house.immersed .fit-picture .pan-scene img.landscape{object-fit:contain;object-position:center;mask-image:none}
+#house.immersed .fit-picture .pan-scene:after,#house.immersed .fit-picture .weather{display:none}
+#house.immersed .pan-foot{bottom:var(--bottom)}
+#house .panorama :is(button:focus-visible,.selector button:focus-visible){outline-color:#ffe5af}
+#house .pan-words h1{overflow-wrap:anywhere}
+#house .name-seal{flex-shrink:0}
+#entry .entry-paper input{border-radius:13px}
+#entry .entry-art img{transition:opacity .35s}
+#entry #account .acc-field input{font-size:max(16px,1rem)}
+#entry .scenes button{min-height:42px}
+#entry .scenes button:not([aria-pressed=true]){min-width:40px}
+#entry .scenes button:not([aria-pressed=true]) i{width:23px}
+@media(min-width:851px){
+ #house main[data-tab=space]>.qintro,#house main[data-tab=support]>.qintro{margin-top:clamp(18px,2vw,32px);border-radius:21px}
+ #house main[data-tab=space]>.qintro{background-position:65% 57%;min-height:204px}
+ #house .detailed .post-info .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #house .detailed .post-info .actions .solid{grid-column:1/-1}
+ #house .detailed .post-info .actions button{border-radius:12px;padding-inline:4px;gap:4px}
+ #house .detailed .post-info .actions .sub{font-size:clamp(13px,1.04vw,16px)}
+ #house .detailed .post-info .actions .sub svg{width:16px}
+ #house [data-tab=shelf] .detailed .post-info{gap:19px;padding:clamp(16px,1.4vw,25px)}
+ #house .panorama .expand{font-size:.95rem}
+ #house .panorama .pan-foot{bottom:26px}
+ #house .panorama .selector{font-size:.94rem;gap:6px}
+ #house .space-links button{padding:18px 22px}
+}
+@media(min-width:1050px){
+ #house .v-side button:first-child{border-radius:110px 110px 19px 19px;box-shadow:var(--lift)}
+ #house .v-side button span{font-weight:600}
+ #house .qtop nav button,#house[data-page=today] .qtop nav button{padding-left:clamp(26px,2.7vw,44px)}
+ #house .v-path{font-weight:600}
+}
+@media(max-width:850px){
+ #house{--dock:calc(92px + env(safe-area-inset-bottom))}
+ #house .qtop nav,#house[data-page=today] .qtop nav{
+   width:auto;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+   bottom:max(9px,env(safe-area-inset-bottom));border:1px solid var(--soft-line);border-radius:25px;padding:5px;gap:2px;
+   background:color-mix(in srgb,var(--card) 88%,transparent);
+   box-shadow:0 5px 24px #1328201c,inset 0 1px 0 #fff2;-webkit-backdrop-filter:saturate(140%) blur(24px);backdrop-filter:saturate(140%) blur(24px)
+ }
+ #house .qtop nav button,#house[data-page=today] .qtop nav button{border-radius:19px;min-height:54px;letter-spacing:0}
+ #house .qtop nav button span{font-size:clamp(12px,3.24vw,15px)}
+ #house .pan-foot .selector .pan-dots{display:none}
+ #house .panorama .selector{gap:0;padding:0;font-size:13px}
+ #house .panorama .expand{padding-inline:14px;font-size:13px;min-height:44px}
+ #house:not(.immersed) .panorama[data-vista="2"] .pan-scene:after{
+  background:linear-gradient(0deg,#081a34a8,transparent 59%),radial-gradient(ellipse 72% 38% at 13% 74%,#04182bc4,transparent)
+ }
+ #house:not(.immersed) .panorama .pan-foot{bottom:14px}
+ #house:not(.immersed) [data-tab=today] .panorama{padding-bottom:61px}
+ #house .pan-words p{line-height:1.55}
+ #house .pan-words h1{font-weight:550}
+ #house .ink-doors img{width:clamp(42px,12.2vw,65px)}
+ #house .window-shelf .post-frame,#house .ink-luck-art{border-radius:14px}
+ #house .after-yard .window-shelf .post-frame{min-height:126px}
+ #house .window-shelf .postcards{gap:10px}
+ #house [data-tab=shelf] .post:not(.post-garden) .post-frame{border-radius:16px}
+ #house .space-links button{padding-block:12px}
+ #house .space-links span{line-height:1.35}
+ #house [data-tab=space]>.qintro,#house [data-tab=support]>.qintro{margin-top:14px;border-radius:18px}
+ #house main[data-tab=space]>.yard-page{padding-top:6px}
+}
+@media(max-width:360px){
+ #house .panorama .expand{gap:4px;padding-inline:9px}
+ #house .panorama .selector>.orb{width:36px;min-width:36px}
+ #house .qtop nav,#house[data-page=today] .qtop nav{left:6px;right:6px}
+ #house .window-shelf .postcards{gap:6px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #house{--dock:calc(58px + env(safe-area-inset-bottom))}
+ #house:not(.immersed) [data-tab=today] .panorama{align-items:center;min-height:clamp(224px,calc(100svh - 128px - env(safe-area-inset-bottom)),400px);padding:20px 0 50px}
+ #house .pan-words p{margin:4px 0 8px;font-size:14px}
+ #house .pan-words h1{font-size:32px}
+ #house .pan-words .almanac{margin-bottom:6px;font-size:13px}
+ #house:not(.immersed) .panorama .pan-foot{bottom:10px}
+ #house .panorama .pan-scene img.landscape{object-position:70% 54%}
+ #house .qtop nav button,#house[data-page=today] .qtop nav button{min-height:38px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not(.reduce) #house :is(.v-links,.space-links,.yard-chapters,.ink-pals)>button{transition:translate .28s var(--ease),box-shadow .28s}
+ html:not(.reduce) #house :is(.v-links,.space-links,.ink-pals)>button:hover{translate:0 -2px;box-shadow:0 8px 19px -7px #0e352230}
+ html:not(.reduce) #house :is(.v-side,.ink-doors) img{transition:transform .52s var(--ease)}
+ html:not(.reduce) #house :is(.v-side,.ink-doors) button:hover img{transform:scale(1.045)}
+ #house .panorama :is(.expand,.picture-size):hover{background:#142b3e99}
+}
+@media(prefers-reduced-transparency:reduce){
+ #house .panorama :is(.selector,.expand,.picture-size){background:#172d38}
+ #house .qtop nav,#house[data-page=today] .qtop nav{background:var(--card)}
+}

@@ -1,0 +1,182 @@
+/* Keep the same order, names and active mark in both navigation bars. */
+#house{--nav-active:#205347;--nav-over:#ebede2;--nav-fg:#43554c;--nav-text:#fffdf3;--dock:0px;scroll-padding:92px 0 var(--dock)}
+.night #house{--nav-active:#f4e3ba;--nav-over:#283d49;--nav-fg:#dde1dc;--nav-text:#182c34}
+#house .qtop,#house[data-page=today] .qtop{position:sticky;z-index:30;top:0;background:var(--bg);box-shadow:0 1px 0 var(--hair)}
+#house .qtop .qline{width:min(92%,1500px);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;min-height:76px}
+#house .qtop .brand{justify-self:start;gap:7px}
+#house .qtop .brand strong{font-size:1.7rem;letter-spacing:.08em}
+#house .qtop nav,#house[data-page=today] .qtop nav{display:flex;justify-content:center;gap:4px;padding:0;border:0;background:transparent}
+#house .qtop nav button,#house[data-page=today] .qtop nav button{
+ display:inline-flex;align-items:center;justify-content:center;isolation:isolate;min-height:44px;
+ color:var(--nav-fg);font:500 clamp(15px,1.12vw,18px)/1.3 system-ui,sans-serif;letter-spacing:.035em;
+ padding:0 clamp(13px,1.37vw,23px);gap:8px;border-radius:13px}
+#house .qtop nav button svg{display:block;width:20px;height:20px;stroke-width:1.85}
+#house .qtop nav button[aria-current],#house[data-page=today] .qtop nav button[aria-current]{color:var(--nav-text);font-weight:650}
+#house .qtop nav button[aria-current] span{letter-spacing:inherit}
+#house .qtop nav button[aria-current] i{inset:0;height:auto;border-radius:inherit;background:var(--nav-active);box-shadow:none;rotate:none;z-index:-1}
+#house .qtop .tools{display:flex;justify-content:end;gap:3px}
+#house .qtop .tools :is(.mixbutton,.light-key,.aid-key){display:inline-flex;gap:6px;padding:0 10px;min-height:42px;font:500 14px/1.4 system-ui,sans-serif;letter-spacing:0;border-radius:10px;color:var(--nav-fg);white-space:nowrap}
+#house .qtop .tools .mixbutton>span+span{display:inline}
+#house .qtop .tools .aid-key{color:var(--seal);background:color-mix(in srgb,var(--seal) 9%,transparent)}
+#house .qtop .tools .aid-key[aria-current]{outline:1px solid currentColor}
+html.playing #house .qtop .tools .mixbutton{background:var(--tint);color:var(--moss)}
+@media(hover:hover){
+ #house .qtop .tools button:hover,#house .qtop nav button:not([aria-current]):hover{background:var(--nav-over)}
+ #house .qtop nav button[aria-current]:hover{color:var(--nav-text)}
+}
+#house .qtop :is(button,.brand):focus-visible,#projectbar button:focus-visible{outline:3px solid #c98b39;outline-offset:2px}
+#house .qwrap footer{margin-top:18px;padding:14px 0 24px}
+#house .qwrap footer:empty{display:none}
+#house .yard-brief small,#house .after-yard .more,#house .post-info p{color:var(--nav-fg)}
+#house .yard-brief b{font-weight:650}
+#house .space-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+#house .space-links button svg:first-child{background:var(--tint);color:var(--moss)}
+#house .space-links .star-tray svg:first-child{color:#665188;background:#ede8fa}
+#house .space-links .heart-tray svg:first-child{color:#994231;background:#fce5d8}
+#house .space-links small{display:block;margin:4px 0 0}
+#house .journal-cover{background:linear-gradient(90deg,#142c2edd,transparent 90%),url(art/evening.webp) 70% 76%/cover}
+.night #house .journal-cover{background-image:linear-gradient(90deg,#08172bb5,transparent 90%),url(art/lanterns.webp)}
+#house .journal-cover h1{color:#fff8ec}
+#house .journal-cover>.solid{margin-top:12px}
+#house .diary-layout{align-items:start}
+#house .record-list .blank{min-height:260px;line-height:1.7}
+#house .record-list .blank p{max-width:24em}
+#house .diary .qline{justify-content:space-between}
+#house .qhead h2,#house .pan-words h1{font-weight:600}
+#house .shelf-controls button:first-child{min-width:98px}
+#house [data-tab=shelf] .post-info{gap:8px}
+#house [data-tab=shelf] .post-info p{line-height:1.7}
+#house .post-info .actions{align-items:stretch;gap:8px}
+#house .post-info .actions button{font-size:.95rem;padding-inline:13px}
+#house .post-link,#house .break-link{font-weight:600}
+#projectbar{display:grid;grid-template-columns:1fr auto 1fr;padding-inline:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));gap:6px}
+#projectbar .back-tab{justify-self:start;gap:6px;padding:0 7px;font-weight:600}
+#projectbar .place-name{pointer-events:none;white-space:nowrap;color:var(--fg);font:600 20px/1.2 var(--serif);letter-spacing:.08em}
+#projectbar .tools{justify-self:end;gap:5px}
+#projectbar .quick-help{gap:5px;color:var(--seal)}
+#sheet .season-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sheet .season-strip button{min-height:54px;padding-inline:5px;color:var(--fg);border:1px solid var(--rim);font-size:1rem;border-radius:12px}
+#sheet .season-strip button[aria-pressed=true]{color:var(--card);background:var(--moss);border-color:var(--moss)}
+#scene #hud .scene-settings{width:auto;min-width:68px;padding-inline:11px;gap:4px;font-size:15px}
+#scene #hud .topbar .tile span,#scene .siderail .tile span{font-weight:600}
+@media(min-width:851px) and (max-width:1140px){
+ #house .qtop .qline{grid-template-columns:auto 1fr auto;width:96%;gap:6px}
+ #house .qtop nav button,#house[data-page=today] .qtop nav button{gap:5px;padding-inline:clamp(7px,1vw,12px)}
+ #house .qtop .tools :is(.mixbutton,.light-key,.aid-key){padding-inline:6px;gap:4px}
+ #house .qtop .brand strong{font-size:22px}
+ #house .qtop .brand{gap:2px}
+}
+@media(max-width:850px){
+ #house{--dock:calc(78px + env(safe-area-inset-bottom,0px));scroll-padding-top:74px}
+ #house .qtop .qline{display:flex;justify-content:space-between;width:calc(100% - 32px);min-height:60px;gap:6px}
+ #house .qtop .brand{gap:3px}
+ #house .qtop .brand strong{font-size:22px}
+ #house .qtop .brand .qijian-mark{width:36px;height:40px}
+ #house .qtop .tools{gap:3px}
+ #house .qtop .tools :is(.mixbutton,.light-key,.aid-key){padding:0 8px;gap:5px;font-size:14px;min-height:42px}
+ #house .qtop .tools svg{width:17px}
+ #house .qtop nav,#house[data-page=today] .qtop nav{
+  width:100%;inset:auto 0 0;position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;z-index:32;
+  background:var(--card);border-radius:0;padding:7px max(7px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-right));
+  box-shadow:0 -1px var(--rim),0 -6px 26px #0c392107}
+ #house .qtop nav button,#house[data-page=today] .qtop nav button{
+  font-size:clamp(13px,.89rem,16px);line-height:1.18;min-width:0;min-height:55px;padding:5px 0;
+  flex-direction:column;gap:3px;letter-spacing:.03em}
+ #house .qtop nav button svg{width:21px;height:21px}
+ #house main.qwrap{padding-bottom:var(--dock)}
+ #house.immersed main.qwrap{padding-bottom:0}
+ #house .space-links{gap:7px}
+ #house .space-links button{min-width:0;flex-direction:column;gap:7px;align-items:center;text-align:center;padding:14px 3px}
+ #house .space-links button span{font-size:clamp(14px,3.6vw,17px)}
+ #house .space-links button svg:last-child{display:none}
+ #house .space-links small{font-size:13px;text-align:center}
+ #house .diary-layout .diary{margin-bottom:0}
+ #house .journal-cover{padding:23px 20px;margin:8px 0 16px}
+ #house .journal-cover h1{font-size:1.8rem}
+ #house .yard-brief small{font-size:13px}
+ #house .yard-brief b{font-size:16px}
+ #house .after-yard .more{font-size:14px}
+ #house .after-yard .moment>div h2{font-size:20px}
+ #projectbar{padding-inline:max(7px,env(safe-area-inset-left),env(safe-area-inset-right));font-size:14px}
+ #projectbar .place-name{font-size:17px}
+ #projectbar .tools{gap:0}
+ #projectbar .orb{min-width:36px;width:38px}
+ #projectbar .quick-help{font-size:14px;min-width:36px}
+ #projectbar .quick-help svg{display:none}
+ #projectbar .back-tab{padding-inline:3px}
+}
+@media(max-width:370px){
+ #house .qtop .qline{width:calc(100% - 18px)}
+ #house .qtop .tools :is(.mixbutton,.light-key,.aid-key){font-size:13px;gap:4px;padding:0 5px}
+ #house .qtop .brand strong{font-size:20px}
+ #house .qtop .tools .aid-key svg{display:none}
+ #house .yard-brief b{font-size:15px}
+ #house .yard-brief small{font-size:12px}
+ #projectbar .orb{width:32px;min-width:32px}
+ #projectbar .place-name{font-size:15px}
+}
+@media(max-height:480px) and (max-width:850px) and (orientation:landscape){
+ #house .qtop,#house[data-page=today] .qtop{position:relative}
+ #house .qtop nav button,#house[data-page=today] .qtop nav button{flex-direction:row;min-height:40px}
+ #house .qtop nav,#house[data-page=today] .qtop nav{padding-block:4px max(4px,env(safe-area-inset-bottom))}
+ #house{--dock:calc(53px + env(safe-area-inset-bottom))}
+}
+#house .qtop nav button[aria-current] svg{color:inherit;fill:none}
+#house .qtop .tools button.aid-key{color:var(--seal)}
+#house .diary-layout .date-toggle{display:none}
+#house .diary-layout .record-list .blank{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:310px;justify-content:center;padding:25px 0}
+#house .diary-layout .record-list .blank:before{display:none}
+#house .record-list .blank p{margin:0;color:var(--soft);font-size:1rem}
+#house .record-list .blank .faces{display:grid;width:min(100%,430px);grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#house .record-list .faces button{display:flex;flex-direction:column;gap:3px;padding:7px 0;border-radius:11px;font-size:.88rem}
+#house .record-list .faces button:hover{background:var(--tint)}
+#house .record-list .faces button svg{width:42px;height:42px}
+#house .journal-cover{background-position:70% 39%}
+#house .qtop nav button svg+span{margin:0}
+#house .diary .dates button{min-width:0}
+#house .diary-layout .record-list{min-width:0}
+#house .diary-layout .record-list .journal-tools select{max-width:42vw}
+#house .record-list .note-head{flex-wrap:wrap}
+@media(max-width:850px){
+ #house .diary-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #house .diary-layout .date-toggle{display:flex;padding:9px 14px;font-weight:550;font-size:1rem;justify-content:flex-start;outline-offset:-1px;border:1px solid var(--rim);background:var(--card);border-radius:10px}
+ #house .date-toggle svg:last-child{margin-left:auto}
+ #house .date-toggle[aria-expanded="true"] svg:last-child{rotate:180deg}
+ #house .date-toggle[aria-expanded="false"]+.diary{display:none}
+ #house .journal-cover{background-position:70% 58%}
+ #house .record-list .blank{min-height:0}
+ #house .tool-grid .tool-tile{border-radius:0}
+ #house .tool-grid{overflow:hidden}
+ #house .record-list .faces button{font-size:14px}
+ #house .qtop .tools button.aid-key{color:var(--seal)}
+ #house .diary{padding-inline:10px}
+ #house [data-tab=shelf] .qintro{padding-top:10px;margin:6px 0 10px}
+ #house [data-tab=shelf] .qintro h1{font-size:1.75rem}
+ #house [data-tab=shelf] .qintro p{display:none}
+ #house [data-tab=shelf] .shelf-controls{margin-bottom:14px;gap:6px;padding-block:2px 12px}
+ #house [data-tab=shelf] .shelf-controls button{font-size:.91rem;padding:0 12px}
+ #house [data-tab=shelf] .postcards{grid-template-columns:1fr;gap:13px}
+ #house [data-tab=shelf] .post-frame{aspect-ratio:auto;min-height:0;height:clamp(124px,17svh,180px)}
+ #house [data-tab=shelf] .post{border-radius:14px;border:0;overflow:hidden}
+ #house [data-tab=shelf] .post:not(.post-garden) .post-info{display:none}
+ #house [data-tab=shelf] .post-garden .post-info{position:absolute;bottom:11px;right:12px;z-index:2;padding:0;display:block}
+ #house [data-tab=shelf] .post-garden{position:relative}
+ #house [data-tab=shelf] .post-garden .post-info :is(p,.post-tags,.solid),#house [data-tab=shelf] .post-garden .post-link i{display:none}
+ #house [data-tab=shelf] .post-garden .post-info .actions{padding:0;margin:0}
+ #house [data-tab=shelf] .post-garden .post-info .sub{min-height:39px;background:#fff6db;color:#1b423a;font-size:14px;padding:0 11px}
+ #house [data-tab=shelf] .post-frame{border-radius:13px}
+ #house [data-tab=shelf] .post-link{padding:14px 19px;gap:4px}
+ #house [data-tab=shelf] .post-link .post-text{gap:5px}
+ #house [data-tab=shelf] .post-text strong{font-size:1.26rem}
+ #house [data-tab=shelf] .post-text span{font-size:14px;letter-spacing:0}
+ #house [data-tab=shelf] .post .fav{top:8px;right:10px;width:38px;min-height:38px;height:38px}
+}
+@media(max-width:375px){#house [data-tab=shelf] .post-garden .post-info .sub svg{display:none}}
+@media(max-width:500px){
+ #scene #resume-intro{left:calc(4% + 215px)}
+ #house .diary-layout .record-list .blank{min-height:220px;padding-block:16px}
+}
+@media(min-width:500px) and (max-height:500px) and (orientation:landscape){
+ #scene #resume-intro{left:calc(var(--yard-left) + 217px)}
+}
+
